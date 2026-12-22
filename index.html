@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Тест с Хоумлендером</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #0b0b0b url("homelander.jpg") no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    padding: 20px;
+    color: #fff;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 0;
+    pointer-events: none;
+  }
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: auto;
+    background: rgba(20, 20, 20, 0.88);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.4);
+    border: 2px solid #e74c3c;
+  }
+  h1 {
+    text-align: center;
+    color: #ff3b3b;
+    text-shadow: 0 0 10px #ff0000;
+    font-size: 20px;
+  }
+  .music-btn {
+    display: block;
+    margin: 0 auto 20px;
+    padding: 10px 25px;
+    background: #e74c3c;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  .music-btn:hover { background: #c0392b; }
+  .question {
+    margin-bottom: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    background: rgba(40, 40, 40, 0.92);
+    border-left: 4px solid #e74c3c;
+  }
+  .question h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: #fff;
+  }
+  .option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 10px;
+    margin: 5px 0;
+    border: 1px solid #555;
+    border-radius: 6px;
+    background: #222;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+  }
+  .option:hover:not(:disabled) {
+    background: #333;
+    border-color: #e74c3c;
+  }
+  .option:disabled { cursor: default; }
+  .correct {
+    background: #1e8449 !important;
+    border-color: #27ae60 !important;
+    font-weight: bold;
+  }
+  .wrong {
+    background: #922b21 !important;
+    border-color: #e74c3c !important;
+  }
+  .feedback {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: bold;
+  }
+  .feedback.correct-text { color: #2ecc71; }
+  .feedback.wrong-text { color: #ff6b6b; }
+  #result {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    display: none;
+  }
+  button.reset {
+    display: block;
+    margin: 20px auto 0;
+    padding: 10px 25px;
+    background: #e74c3c;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  button.reset:hover { background: #c0392b; }
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>Тест: Компьютер как средство автоматизации</h1>
+  <button class="music-btn" onclick="toggleMusic()" id="musicBtn">▶ Включить музыку</button>
+  <div id="quiz"></div>
+  <div id="result"></div>
+  <button class="reset" onclick="location.reload()">Пройти заново</button>
+</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+function toggleMusic() {
+  if (music.paused) {
+    music.play();
+    musicBtn.textContent = "⏸ Пауза";
+  } else {
+    music.pause();
+    musicBtn.textContent = "▶ Включить музыку";
+  }
+}
+
+const questions = [
+  { q: "1. Выберите наиболее полное определение:", options: ["Компьютер — это электронный прибор с клавиатурой и экраном", "Компьютер — это устройство для выполнения вычислений", "Компьютер — это устройство для хранения и передачи информации", "Компьютер — это универсальное электронное программно-управляемое устройство для работы с информацией"], correct: 3 },
+  { q: "2. Что означает характеристика процессора — тактовая частота?", options: ["объём информации, который может храниться в процессоре", "количество тактов (импульсов), выполняемых процессором за 1 секунду", "физический размер процессора", "количество ядер в процессоре"], correct: 1 },
+  { q: "3. Оперативная память:", options: ["служит для размещения данных и промежуточных результатов вычислений в процессе работы ПК, а также размещения программ", "служит для хранения закодированных изображений", "энергонезависимая память для хранения данных, которые никогда не требуют изменения", "служит основным накопителем данных практически во всех современных ПК"], correct: 0 },
+  { q: "4. После отключения питания компьютера сохраняется информация, находящаяся:", options: ["в оперативной памяти", "в процессоре", "во внешней памяти", "в видеопамяти"], correct: 2 },
+  { q: "5. Укажите, в какой из групп устройств перечислены только устройства ввода информации:", options: ["принтер, монитор, акустические колонки, микрофон", "клавиатура, сканер, микрофон, мышь", "клавиатура, джойстик, монитор, мышь", "флеш-память, сканер, микрофон, мышь"], correct: 1 },
+  { q: "6. Что означает характеристика жёсткого диска — разрядность?", options: ["объём информации, который может храниться на жёстком диске", "способ, используемый для передачи данных", "максимальная длина двоичного кода, обрабатываемого процессором", "количество оборотов винчестера в секунду"], correct: 2 },
+  { q: "7. Постоянная память (ПЗУ) предназначена:", options: ["для хранения информации, необходимой при первоначальной загрузке компьютера", "для временного хранения данных во время работы программ", "для хранения файлов пользователя", "для ускорения работы процессора"], correct: 0 },
+  { q: "8. Укажите, в какой из групп устройств перечислены только устройства вывода информации:", options: ["клавиатура, сканер, микрофон, мышь", "монитор, принтер, акустические колонки, проектор", "принтер, сканер, колонки, флеш-память", "монитор, мышь, колонки, микрофон"], correct: 1 },
+  { q: "9. Материнская плата в системном блоке:", options: ["преобразует ток в нужное напряжение", "соединяет все устройства и обеспечивает обмен данными и питание", "обрабатывает графику и выводит её на монитор", "хранит файлы пользователя"], correct: 1 },
+  { q: "10. Кэш-память — это:", options: ["быстрая сверхоперативная память малого размера для часто используемых данных", "медленная память большого объёма", "энергонезависимая память для долговременного хранения программ", "память, хранящая только изображения"], correct: 0 }
+];
+
+const quizContainer = document.getElementById("quiz");
+const resultDiv = document.getElementById("result");
+let answered = 0, score = 0;
+
+questions.forEach((item) => {
+  const qDiv = document.createElement("div");
+  qDiv.className = "question";
+  qDiv.innerHTML = `<h3>${item.q}</h3>`;
+  const feedback = document.createElement("div");
+  feedback.className = "feedback";
+
+  item.options.forEach((opt, optIndex) => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.textContent = opt;
+
+    btn.addEventListener("click", () => {
+      qDiv.querySelectorAll(".option").forEach(b => b.disabled = true);
+      if (optIndex === item.correct) {
+        btn.classList.add("correct");
+        feedback.textContent = "✅ Верно!";
+        feedback.classList.add("correct-text");
+        score++;
+      } else {
+        btn.classList.add("wrong");
+        qDiv.querySelectorAll(".option")[item.correct].classList.add("correct");
+        feedback.textContent = `❌ Неверно. Правильный ответ: ${item.options[item.correct]}`;
+        feedback.classList.add("wrong-text");
+      }
+      qDiv.appendChild(feedback);
+      answered++;
+      if (answered === questions.length) showResult();
+    });
+
+    qDiv.appendChild(btn);
+  });
+
+  quizContainer.appendChild(qDiv);
+});
+
+function showResult() {
+  resultDiv.style.display = "block";
+  let grade;
+  if (score >= 9) grade = "5 (отлично)";
+  else if (score >= 7) grade = "4 (хорошо)";
+  else if (score >= 5) grade = "3 (удовлетворительно)";
+  else grade = "2 (нужно повторить материал)";
+
+  resultDiv.innerHTML = `Правильных ответов: ${score} из ${questions.length}<br>Оценка: ${grade}`;
+  resultDiv.style.background = score >= 7 ? "#1e8449" : "#922b21";
+  resultDiv.style.color = "#fff";
+}
+</script>
+</body>
+</html>
