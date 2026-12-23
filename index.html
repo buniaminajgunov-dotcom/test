@@ -2,216 +2,202 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<title>Тест с Хоумлендером</title>
+<title>Тест: Ботаника и клетка 🌿🐱</title>
 <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: Arial, sans-serif;
-    background: #0b0b0b url("homelander.jpg") no-repeat center center fixed;
-    background-size: cover;
-    margin: 0;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     padding: 20px;
-    color: #fff;
-  }
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.65);
-    z-index: 0;
-    pointer-events: none;
-  }
-  .container {
+    background: linear-gradient(160deg, #d4f5d4 0%, #a8e6a3 35%, #7fd17a 70%, #5cb85c 100%);
     position: relative;
-    z-index: 1;
-    max-width: 800px;
-    margin: auto;
-    background: rgba(20, 20, 20, 0.88);
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 0 25px rgba(255, 0, 0, 0.4);
-    border: 2px solid #e74c3c;
+    overflow-x: hidden;
   }
-  h1 {
-    text-align: center;
-    color: #ff3b3b;
-    text-shadow: 0 0 10px #ff0000;
-    font-size: 20px;
-  }
-  .music-btn {
-    display: block;
-    margin: 0 auto 20px;
-    padding: 10px 25px;
-    background: #e74c3c;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    cursor: pointer;
-    font-weight: bold;
-  }
-  .music-btn:hover { background: #c0392b; }
-  .question {
-    margin-bottom: 20px;
-    padding: 15px;
-    border-radius: 8px;
-    background: rgba(40, 40, 40, 0.92);
-    border-left: 4px solid #e74c3c;
-  }
-  .question h3 {
-    margin: 0 0 10px;
-    font-size: 15px;
-    color: #fff;
-  }
-  .option {
-    display: block;
-    width: 100%;
-    text-align: left;
-    padding: 10px;
-    margin: 5px 0;
-    border: 1px solid #555;
-    border-radius: 6px;
-    background: #222;
-    color: #fff;
-    cursor: pointer;
-    font-size: 14px;
-    transition: 0.2s;
-  }
-  .option:hover:not(:disabled) {
-    background: #333;
-    border-color: #e74c3c;
-  }
-  .option:disabled { cursor: default; }
-  .correct {
-    background: #1e8449 !important;
-    border-color: #27ae60 !important;
-    font-weight: bold;
-  }
-  .wrong {
-    background: #922b21 !important;
-    border-color: #e74c3c !important;
-  }
-  .feedback {
-    margin-top: 8px;
-    font-size: 14px;
-    font-weight: bold;
-  }
-  .feedback.correct-text { color: #2ecc71; }
-  .feedback.wrong-text { color: #ff6b6b; }
-  #result {
-    text-align: center;
-    font-size: 18px;
-    font-weight: bold;
-    margin-top: 20px;
-    padding: 15px;
-    border-radius: 8px;
-    display: none;
-  }
-  button.reset {
-    display: block;
-    margin: 20px auto 0;
-    padding: 10px 25px;
-    background: #e74c3c;
-    color: #fff;
-    border: none;
-    border-radius: 6px;
-    font-size: 16px;
-    cursor: pointer;
-  }
-  button.reset:hover { background: #c0392b; }
+  .leaves { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .leaf { position: absolute; font-size: 60px; opacity: 0.15; animation: sway 8s ease-in-out infinite; }
+  .leaf:nth-child(1) { top: 5%; left: 5%; }
+  .leaf:nth-child(2) { top: 15%; right: 8%; font-size: 90px; animation-delay: 1.5s; }
+  .leaf:nth-child(3) { bottom: 10%; left: 12%; font-size: 80px; animation-delay: 3s; }
+  .leaf:nth-child(4) { bottom: 20%; right: 10%; font-size: 70px; animation-delay: 4.5s; }
+  .leaf:nth-child(5) { top: 45%; left: 45%; font-size: 120px; opacity: 0.08; animation-delay: 2s; }
+  @keyframes sway { 0%,100% { transform: rotate(-8deg) translateY(0); } 50% { transform: rotate(8deg) translateY(-15px); } }
+  .cat-wallpaper { position: fixed; inset: 0; z-index: 0; pointer-events: none; display: flex; align-items: center; justify-content: center; opacity: 0.16; }
+  .cat-wallpaper svg { width: 85vmin; height: 85vmin; animation: float 7s ease-in-out infinite; }
+  @keyframes float { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-20px) rotate(3deg); } }
+  .quiz-container { position: relative; z-index: 1; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-radius: 24px; padding: 32px; max-width: 780px; width: 100%; box-shadow: 0 12px 40px rgba(46,125,50,0.35); border: 3px solid #a8e6a3; }
+  h1 { text-align: center; color: #2e7d32; font-size: 1.8em; margin-bottom: 8px; }
+  .subtitle { text-align: center; color: #6b8e6b; margin-bottom: 16px; font-size: 0.95em; }
+  .progress-wrap { margin: 0 auto 20px; max-width: 500px; }
+  .progress-label { text-align: center; font-size: 0.85em; color: #4caf50; font-weight: 600; margin-bottom: 6px; }
+  .progress-bar { height: 14px; background: #e0f2e0; border-radius: 10px; overflow: hidden; border: 2px solid #c8e6c9; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg,#66bb6a,#43a047); border-radius: 10px; transition: width 0.3s ease; }
+  .helper { display: flex; align-items: center; gap: 12px; background: #f1faf1; border-radius: 16px; padding: 12px 16px; margin-bottom: 20px; border: 2px dashed #a8e6a3; }
+  .helper-cat { font-size: 2em; flex-shrink: 0; animation: bounce 1.5s infinite; }
+  .helper-text { font-size: 0.92em; color: #2f4f2f; font-style: italic; }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  .question { position: relative; background: #f1faf1; border-radius: 16px; padding: 18px 20px 18px 56px; margin-bottom: 16px; border-left: 5px solid #66bb6a; transition: transform 0.2s, box-shadow 0.2s; }
+  .question:hover { transform: translateX(3px); box-shadow: 0 4px 14px rgba(102,187,106,0.25); }
+  .q-num { position: absolute; left: 12px; top: 16px; width: 32px; height: 32px; border-radius: 50%; background: #66bb6a; color: white; font-weight: 700; font-size: 0.9em; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(67,160,71,0.4); }
+  .question p { font-weight: 600; color: #2f4f2f; margin-bottom: 12px; font-size: 1.05em; }
+  .options label { display: block; padding: 10px 14px; margin: 6px 0; background: white; border-radius: 12px; cursor: pointer; transition: all 0.2s; border: 2px solid #d6f0d6; font-size: 0.98em; }
+  .options label:hover { background: #e8f8e8; border-color: #66bb6a; transform: translateX(4px); }
+  .options input { margin-right: 10px; accent-color: #43a047; }
+  .correct { background: #c8f7c8 !important; border-color: #2e7d32 !important; }
+  .wrong { background: #ffd6d6 !important; border-color: #f44336 !important; }
+  .divider { text-align: center; font-size: 1.1em; color: #a8e6a3; letter-spacing: 8px; margin: 8px 0; user-select: none; }
+  button.check-btn { display: block; width: 100%; padding: 14px; margin-top: 20px; font-size: 1.1em; font-weight: 700; color: white; background: linear-gradient(135deg,#66bb6a,#43a047); border: none; border-radius: 16px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 6px 18px rgba(67,160,71,0.45); }
+  button.check-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(67,160,71,0.6); }
+  button.check-btn:active { transform: translateY(0); }
+  .result { text-align: center; margin-top: 20px; font-size: 1.15em; font-weight: 700; padding: 20px; border-radius: 16px; background: #f1faf1; color: #2e7d32; display: none; border: 2px dashed #a8e6a3; }
+  .result.show { display: block; }
+  .stars { font-size: 1.6em; margin-top: 8px; letter-spacing: 4px; }
+  .cat-emoji { display: inline-block; animation: bounce 1.2s infinite; }
+  .music-btn { position: fixed; top: 18px; right: 18px; z-index: 10; width: 56px; height: 56px; border-radius: 50%; border: 3px solid #a8e6a3; background: rgba(255,255,255,0.92); color: #2e7d32; font-size: 1.4em; cursor: pointer; box-shadow: 0 6px 18px rgba(46,125,50,0.3); transition: transform 0.2s, background 0.2s; }
+  .music-btn:hover { transform: scale(1.1); background: #e8f8e8; }
+  .music-btn.playing { animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 6px 18px rgba(67,160,71,0.4); } 50% { box-shadow: 0 6px 30px rgba(67,160,71,0.8); } }
 </style>
 </head>
 <body>
 
 <audio id="bgMusic" loop>
-  <source src="music.mp3" type="audio/mpeg">
+  <source src="music.m4a" type="audio/mp4">
 </audio>
 
-<div class="container">
-  <h1>Тест: Компьютер как средство автоматизации</h1>
-  <button class="music-btn" onclick="toggleMusic()" id="musicBtn">▶ Включить музыку</button>
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Включить/выключить музыку">🎵</button>
+
+<div class="leaves">
+  <div class="leaf">🍃</div>
+  <div class="leaf">🌿</div>
+  <div class="leaf">🍀</div>
+  <div class="leaf">🌱</div>
+  <div class="leaf">🍃</div>
+</div>
+
+<div class="cat-wallpaper">
+  <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <path d="M300 300 Q360 280 350 210 Q345 180 320 190" fill="none" stroke="#f7a8c4" stroke-width="22" stroke-linecap="round"/>
+    <ellipse cx="200" cy="300" rx="110" ry="95" fill="#f7a8c4"/>
+    <circle cx="200" cy="170" r="95" fill="#f7a8c4"/>
+    <path d="M125 110 L110 30 L175 85 Z" fill="#f7a8c4"/>
+    <path d="M275 110 L290 30 L225 85 Z" fill="#f7a8c4"/>
+    <path d="M138 105 L128 55 L168 90 Z" fill="#ffc9dd"/>
+    <path d="M262 105 L272 55 L232 90 Z" fill="#ffc9dd"/>
+    <ellipse cx="165" cy="165" rx="18" ry="22" fill="#3a3a3a"/>
+    <ellipse cx="235" cy="165" rx="18" ry="22" fill="#3a3a3a"/>
+    <circle cx="170" cy="158" r="6" fill="white"/>
+    <circle cx="240" cy="158" r="6" fill="white"/>
+    <path d="M192 195 Q200 205 208 195 Q200 215 192 195 Z" fill="#ff6f9c"/>
+    <path d="M200 210 Q200 225 185 225" fill="none" stroke="#d96b93" stroke-width="3" stroke-linecap="round"/>
+    <path d="M200 210 Q200 225 215 225" fill="none" stroke="#d96b93" stroke-width="3" stroke-linecap="round"/>
+    <line x1="130" y1="190" x2="165" y2="200" stroke="#d96b93" stroke-width="3" stroke-linecap="round"/>
+    <line x1="130" y1="210" x2="165" y2="210" stroke="#d96b93" stroke-width="3" stroke-linecap="round"/>
+    <line x1="270" y1="190" x2="235" y2="200" stroke="#d96b93" stroke-width="3" stroke-linecap="round"/>
+    <line x1="270" y1="210" x2="235" y2="210" stroke="#d96b93" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="145" cy="200" r="12" fill="#ffb3d1" opacity="0.7"/>
+    <circle cx="255" cy="200" r="12" fill="#ffb3d1" opacity="0.7"/>
+    <ellipse cx="140" cy="370" rx="38" ry="22" fill="#f7a8c4"/>
+    <ellipse cx="260" cy="370" rx="38" ry="22" fill="#f7a8c4"/>
+  </svg>
+</div>
+
+<div class="quiz-container">
+  <h1><span class="cat-emoji">🐱</span> Тест: Ботаника и клетка 🌿</h1>
+  <p class="subtitle">Выбери правильный ответ. Удачи! ✨</p>
+
+  <div class="progress-wrap">
+    <div class="progress-label" id="progressLabel">Отвечено: 0 из 12</div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div class="helper">
+    <div class="helper-cat" id="helperCat">🐱</div>
+    <div class="helper-text" id="helperText">Мяу! Я помогу тебе. Отвечай на вопросы, а я буду следить за прогрессом!</div>
+  </div>
+
   <div id="quiz"></div>
-  <div id="result"></div>
-  <button class="reset" onclick="location.reload()">Пройти заново</button>
+
+  <div class="divider">🌿 🐾 🌿</div>
+
+  <button class="check-btn" onclick="checkAnswers()">Проверить ответы 🐾</button>
+  <div class="result" id="result"></div>
 </div>
 
 <script>
-const music = document.getElementById("bgMusic");
-const musicBtn = document.getElementById("musicBtn");
-
-function toggleMusic() {
-  if (music.paused) {
-    music.play();
-    musicBtn.textContent = "⏸ Пауза";
-  } else {
-    music.pause();
-    musicBtn.textContent = "▶ Включить музыку";
-  }
-}
-
 const questions = [
-  { q: "1. Выберите наиболее полное определение:", options: ["Компьютер — это электронный прибор с клавиатурой и экраном", "Компьютер — это устройство для выполнения вычислений", "Компьютер — это устройство для хранения и передачи информации", "Компьютер — это универсальное электронное программно-управляемое устройство для работы с информацией"], correct: 3 },
-  { q: "2. Что означает характеристика процессора — тактовая частота?", options: ["объём информации, который может храниться в процессоре", "количество тактов (импульсов), выполняемых процессором за 1 секунду", "физический размер процессора", "количество ядер в процессоре"], correct: 1 },
-  { q: "3. Оперативная память:", options: ["служит для размещения данных и промежуточных результатов вычислений в процессе работы ПК, а также размещения программ", "служит для хранения закодированных изображений", "энергонезависимая память для хранения данных, которые никогда не требуют изменения", "служит основным накопителем данных практически во всех современных ПК"], correct: 0 },
-  { q: "4. После отключения питания компьютера сохраняется информация, находящаяся:", options: ["в оперативной памяти", "в процессоре", "во внешней памяти", "в видеопамяти"], correct: 2 },
-  { q: "5. Укажите, в какой из групп устройств перечислены только устройства ввода информации:", options: ["принтер, монитор, акустические колонки, микрофон", "клавиатура, сканер, микрофон, мышь", "клавиатура, джойстик, монитор, мышь", "флеш-память, сканер, микрофон, мышь"], correct: 1 },
-  { q: "6. Что означает характеристика жёсткого диска — разрядность?", options: ["объём информации, который может храниться на жёстком диске", "способ, используемый для передачи данных", "максимальная длина двоичного кода, обрабатываемого процессором", "количество оборотов винчестера в секунду"], correct: 2 },
-  { q: "7. Постоянная память (ПЗУ) предназначена:", options: ["для хранения информации, необходимой при первоначальной загрузке компьютера", "для временного хранения данных во время работы программ", "для хранения файлов пользователя", "для ускорения работы процессора"], correct: 0 },
-  { q: "8. Укажите, в какой из групп устройств перечислены только устройства вывода информации:", options: ["клавиатура, сканер, микрофон, мышь", "монитор, принтер, акустические колонки, проектор", "принтер, сканер, колонки, флеш-память", "монитор, мышь, колонки, микрофон"], correct: 1 },
-  { q: "9. Материнская плата в системном блоке:", options: ["преобразует ток в нужное напряжение", "соединяет все устройства и обеспечивает обмен данными и питание", "обрабатывает графику и выводит её на монитор", "хранит файлы пользователя"], correct: 1 },
-  { q: "10. Кэш-память — это:", options: ["быстрая сверхоперативная память малого размера для часто используемых данных", "медленная память большого объёма", "энергонезависимая память для долговременного хранения программ", "память, хранящая только изображения"], correct: 0 }
+  { q: "Процесс образования органических веществ из неорганических на свету — это:", icon: "☀️", options: ["Дыхание","Фотосинтез","Транспирация","Раздражимость"], correct: 1 },
+  { q: "Женские половые органы растений, где образуются яйцеклетки:", icon: "🌸", options: ["Антеридии","Спорангии","Архегонии","Ризоиды"], correct: 2 },
+  { q: "Орган, в котором образуются споры:", icon: "🔵", options: ["Спорангий","Заросток","Гаметофит","Зигота"], correct: 0 },
+  { q: "Оплодотворённая яйцеклетка — это:", icon: "🥚", options: ["Спора","Зигота","Гамета","Заросток"], correct: 1 },
+  { q: "Организмы без оформленного ядра:", icon: "🦠", options: ["Эукариоты","Автотрофы","Прокариоты","Гетеротрофы"], correct: 2 },
+  { q: "Организмы, питающиеся готовыми органическими веществами:", icon: "🍽️", options: ["Автотрофы","Гетеротрофы","Прокариоты","Эукариоты"], correct: 1 },
+  { q: "Нитевидные корнеподобные образования у мхов и водорослей:", icon: "🌱", options: ["Ризоиды","Хроматофор","Ткани","Семя"], correct: 0 },
+  { q: "Крупный пигментсодержащий органоид водорослей:", icon: "🟢", options: ["Ядро","Хроматофор","Рибосома","Лизосома"], correct: 1 },
+  { q: "Органоид, отвечающий за синтез белка:", icon: "🧬", options: ["Аппарат Гольджи","Митохондрия","Рибосома","Вакуоль"], correct: 2 },
+  { q: "«Энергетическая станция» клетки:", icon: "⚡", options: ["Митохондрия","ЭПС","Ядро","Пластида"], correct: 0 },
+  { q: "Гаметофит папоротника называется:", icon: "🌿", options: ["Спорофит","Заросток","Семя","Спорангий"], correct: 1 },
+  { q: "Способность организма реагировать на воздействия среды:", icon: "👀", options: ["Фотосинтез","Раздражимость","Автотрофность","Ткань"], correct: 1 }
 ];
 
-const quizContainer = document.getElementById("quiz");
-const resultDiv = document.getElementById("result");
-let answered = 0, score = 0;
+const quizEl = document.getElementById('quiz');
+const progressFill = document.getElementById('progressFill');
+const progressLabel = document.getElementById('progressLabel');
+const helperCat = document.getElementById('helperCat');
+const helperText = document.getElementById('helperText');
 
-questions.forEach((item) => {
-  const qDiv = document.createElement("div");
-  qDiv.className = "question";
-  qDiv.innerHTML = `<h3>${item.q}</h3>`;
-  const feedback = document.createElement("div");
-  feedback.className = "feedback";
-
-  item.options.forEach((opt, optIndex) => {
-    const btn = document.createElement("button");
-    btn.className = "option";
-    btn.textContent = opt;
-
-    btn.addEventListener("click", () => {
-      qDiv.querySelectorAll(".option").forEach(b => b.disabled = true);
-      if (optIndex === item.correct) {
-        btn.classList.add("correct");
-        feedback.textContent = "✅ Верно!";
-        feedback.classList.add("correct-text");
-        score++;
-      } else {
-        btn.classList.add("wrong");
-        qDiv.querySelectorAll(".option")[item.correct].classList.add("correct");
-        feedback.textContent = `❌ Неверно. Правильный ответ: ${item.options[item.correct]}`;
-        feedback.classList.add("wrong-text");
-      }
-      qDiv.appendChild(feedback);
-      answered++;
-      if (answered === questions.length) showResult();
-    });
-
-    qDiv.appendChild(btn);
-  });
-
-  quizContainer.appendChild(qDiv);
+questions.forEach((item, i) => {
+  const div = document.createElement('div');
+  div.className = 'question';
+  div.innerHTML = `<div class="q-num">${i+1}</div><p>${item.icon} ${item.q}</p><div class="options">` +
+    item.options.map((opt, j) => `<label><input type="radio" name="q${i}" value="${j}"> ${opt}</label>`).join('') + `</div>`;
+  quizEl.appendChild(div);
 });
 
-function showResult() {
-  resultDiv.style.display = "block";
-  let grade;
-  if (score >= 9) grade = "5 (отлично)";
-  else if (score >= 7) grade = "4 (хорошо)";
-  else if (score >= 5) grade = "3 (удовлетворительно)";
-  else grade = "2 (нужно повторить материал)";
+document.querySelectorAll('input[type="radio"]').forEach(input => {
+  input.addEventListener('change', () => {
+    const answered = new Set();
+    document.querySelectorAll('input[type="radio"]:checked').forEach(i => answered.add(i.name));
+    progressFill.style.width = (answered.size / questions.length) * 100 + '%';
+    progressLabel.textContent = `Отвечено: ${answered.size} из ${questions.length}`;
+    if (answered.size < questions.length / 2) { helperCat.textContent = '😺'; helperText.textContent = 'Отличное начало! Продолжай! 🐾'; }
+    else if (answered.size < questions.length) { helperCat.textContent = '😻'; helperText.textContent = 'Ты почти у цели!'; }
+    else { helperCat.textContent = '🏆'; helperText.textContent = 'Все вопросы отвечены! Нажми «Проверить ответы»!'; }
+  });
+});
 
-  resultDiv.innerHTML = `Правильных ответов: ${score} из ${questions.length}<br>Оценка: ${grade}`;
-  resultDiv.style.background = score >= 7 ? "#1e8449" : "#922b21";
-  resultDiv.style.color = "#fff";
+function checkAnswers() {
+  let score = 0;
+  questions.forEach((item, i) => {
+    const labels = document.querySelectorAll(`input[name="q${i}"]`);
+    labels.forEach(input => {
+      const label = input.parentElement;
+      label.classList.remove('correct','wrong');
+      if (input.checked) {
+        if (parseInt(input.value) === item.correct) { label.classList.add('correct'); score++; }
+        else label.classList.add('wrong');
+      }
+    });
+    labels[item.correct].parentElement.classList.add('correct');
+  });
+
+  const total = questions.length;
+  let stars = '';
+  for (let i = 0; i < total; i++) stars += i < score ? '⭐' : '☆';
+  const result = document.getElementById('result');
+  result.innerHTML = `Твой результат: <b>${score} из ${total}</b> (${Math.round(score/total*100)}%) ${score===total?'🏆😻':score>=total*0.7?'😺👍':'🙀'}<div class="stars">${stars}</div><br>` +
+    (score===total?'Идеально!':score>=total*0.7?'Отличная работа!':'Повтори тему и попробуй снова! 🐾');
+  result.classList.add('show');
+  result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function toggleMusic() {
+  const btn = document.getElementById('musicBtn');
+  const audio = document.getElementById('bgMusic');
+  if (audio.paused) { audio.play(); btn.classList.add('playing'); btn.textContent = '🔇'; }
+  else { audio.pause(); btn.classList.remove('playing'); btn.textContent = '🎵'; }
 }
 </script>
 </body>
